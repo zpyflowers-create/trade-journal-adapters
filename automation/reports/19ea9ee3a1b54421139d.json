@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-01T16:16:19.636722+00:00",
+  "changes": [
+    {
+      "document_id": "bybit-changelog",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/changelog/v5.mdx",
+      "potential_impact": true,
+      "new_hash": "3ce521051cc33285956a8a0e609a8f32a638cc2468fee41a9b49fab56aa5b0e3",
+      "removed_line_count": 20,
+      "added_line_count": 16,
+      "provider": "bybit"
+    },
+    {
+      "document_id": "ibkr-retrieve",
+      "url": "https://www.interactivebrokers.com/docs/web-api/flex-web-service/using-flex-web-service/retrieve-the-report.md",
+      "potential_impact": true,
+      "new_hash": "47edd96ea8c8cc533f6075a146e65ea86cd0ded04a004523f329efd506264632",
+      "removed_line_count": 1,
+      "added_line_count": 1,
+      "provider": "ibkr"
+    }
+  ],
+  "decisions": {
+    "bybit": {
+      "status": "ai_no_supported_change",
+      "summary": "文档变更仅为更新“查询移动持仓历史”接口的链接（added_context 提到 Get Move Position History 的 UPDATE），属于新增/无关接口的文档条目变更，未涉及现有适配器使用的执行成交接口、WebSocket 私有频道、position/list 快照、分页游标、认证或对账行为。现有 adapter.py 无需修改，且无足够证据支持兼容性修复。\n\n离线候选测试：success。仍需人工审核和必要的真实账户验收。"
+    },
+    "ibkr": {
+      "status": "manual_review",
+      "summary": "Maintained source or AI budget not available.\n\n离线候选测试：success。仍需人工审核和必要的真实账户验收。"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "provider": "gate",
+      "document": "gate-rest",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-spot-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-futures-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    }
+  ]
+}

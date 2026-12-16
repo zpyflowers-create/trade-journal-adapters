@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-16T11:48:31.224756+00:00",
+  "changes": [
+    {
+      "document_id": "bybit-changelog",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/changelog/v5.mdx",
+      "potential_impact": true,
+      "new_hash": "9c9f96a852951e99d3e9d0c1a573b064103861340681d987473d9ca8cbdc9141",
+      "removed_line_count": 0,
+      "added_line_count": 23,
+      "provider": "bybit"
+    }
+  ],
+  "decisions": {
+    "bybit": {
+      "status": "ai_no_supported_change",
+      "summary": "文档变更仅说明 API Key 权限字段 permissions.FiatBitPay 会返回 [\"FaitPayOrder\"]，属于权限查询接口的返回值说明。当前适配器只使用 execution/list、position/list 与 WebSocket execution/position/order 频道，未读取 permissions 字段，也未暴露任何权限/法币支付相关功能；该变更不影响现有认证、成交归一化、分页、保证金快照、止损监听或 WS 行为。无兼容性问题需要修复。\n\n离线候选测试：success。仍需人工审核和必要的真实账户验收。"
+    }
+  },
+  "errors": [
+    {
+      "provider": "ibkr",
+      "document": "ibkr-generate",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "ibkr",
+      "document": "ibkr-retrieve",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    }
+  ],
+  "warnings": [
+    {
+      "provider": "gate",
+      "document": "gate-rest",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-spot-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-futures-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    }
+  ]
+}

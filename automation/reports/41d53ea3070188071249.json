@@ -1,0 +1,65 @@
+{
+  "checked_at": "2027-01-01T07:15:33.070632+00:00",
+  "changes": [
+    {
+      "document_id": "bybit-changelog",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/changelog/v5.mdx",
+      "potential_impact": true,
+      "new_hash": "a6b46212445efde2705afd012e260c404f35ed601bb4f296a5e103fb3370ca5c",
+      "removed_line_count": 3,
+      "added_line_count": 70,
+      "provider": "bybit"
+    },
+    {
+      "document_id": "bybit-executions",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/v5/order/execution.mdx",
+      "potential_impact": true,
+      "new_hash": "ea6746661e9e3685ed9864821cb32c9f2891f48529b06fe5cc377ccca6219e70",
+      "removed_line_count": 0,
+      "added_line_count": 1,
+      "provider": "bybit"
+    },
+    {
+      "document_id": "bybit-ws-execution",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/v5/websocket/private/execution.mdx",
+      "potential_impact": true,
+      "new_hash": "84a79b6842d0d339f0df81a6b44f538ddee31e37d065f07b3ed0fb87e41cd065",
+      "removed_line_count": 0,
+      "added_line_count": 28,
+      "provider": "bybit"
+    },
+    {
+      "document_id": "bybit-ws-order",
+      "url": "https://raw.githubusercontent.com/bybit-exchange/docs/master/docs/v5/websocket/private/order.mdx",
+      "potential_impact": true,
+      "new_hash": "ecfe47fbe1c2017903e17ac8f49070da483bc19cd56d418e8cf903b0feeae472",
+      "removed_line_count": 2,
+      "added_line_count": 3,
+      "provider": "bybit"
+    }
+  ],
+  "decisions": {
+    "bybit": {
+      "status": "unsigned_ai_candidate",
+      "summary": "文档新增了期权成交的税务加成费字段 optionTaxMarkupFee（REST 历史成交、REST 执行明细与私有 WebSocket 执行推送均会返回，仅 category=option 且已记录时出现，零值返回字符串 \"0\"），并标记订单推送中的 rpiTakerAccess / rpiMatchedQty 为已弃用。现有适配器为只读成交日志，已按原样保存原始 payload（raw），因此本次仅做兼容性补充：在成交归一化时把 optionTaxMarkupFee 以数值形式补充到事件字段中（不影响原有 schema_version、execution_id、fee、分页、WS 仓位与止损逻辑，不新增交易/提现/密钥等能力）。已弃用的 RPI 字段无需改动，因为适配器未依赖它们。\n\n离线候选测试：success。仍需人工审核和必要的真实账户验收。"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "provider": "gate",
+      "document": "gate-rest",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-spot-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    },
+    {
+      "provider": "gate",
+      "document": "gate-futures-ws",
+      "message": "Official source fetch/parse failed; previous checkpoint retained."
+    }
+  ]
+}

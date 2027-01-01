@@ -358,6 +358,12 @@ class Adapter(AdapterBase):
             "fee": fnum(x.get("execFee")), "fee_currency": str(x.get("feeCurrency") or x.get("feeCoin") or ""),
             "exec_time": exec_time, "category": category, "position_idx": x.get("positionIdx") if x.get("positionIdx") is not None else snap.get("position_idx"), "is_maker": x.get("isMaker"), "raw": x,
         }
+        # Option tax markup fee: only returned for category=option when recorded;
+        # a recorded zero is returned as "0". Keep it as a numeric field when present.
+        if "optionTaxMarkupFee" in x:
+            otm = self._maybe_number(x.get("optionTaxMarkupFee"))
+            if otm is not None:
+                event["option_tax_markup_fee"] = otm
         if snap.get("position_margin_snapshot") is not None:
             event["position_margin_snapshot"]=snap.get("position_margin_snapshot")
         if snap.get("initial_margin_snapshot") is not None:
